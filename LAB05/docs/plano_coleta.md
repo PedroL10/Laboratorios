@@ -47,12 +47,23 @@ Foram 10 requisições em sequência, no horário comercial (13h). O resultado e
 | Item | Decisão | Por quê |
 | --- | --- | --- |
 | Onde roda | GitHub Actions, workflow [lab05-coleta.yml](../../.github/workflows/lab05-coleta.yml) | A rede e a máquina são sempre as mesmas, e ninguém precisa deixar o computador ligado de madrugada. A internet de casa fica mais lenta à noite e se confundiria com o período "fora do comercial". |
-| Frequência | 1 rodada por hora, no minuto 17, 24 horas por dia | Cobre os dois períodos todos os dias, sem depender de alguém lembrar de rodar. |
-| Tamanho da rodada | 5 requisições, 1 por segundo | São 120 requisições por dia, muito abaixo do limite ético do enunciado. |
-| Duração | No mínimo 2 semanas, a partir do push do workflow | Com 10 dias úteis: cerca de 90 rodadas no horário comercial e 150 fora dele. |
+| Frequência | 1 rodada a cada 10 minutos, 24 horas por dia (desde 02/12/2026; antes, 1 por hora) | Cobre os dois períodos todos os dias e compensa a semana perdida com o agendamento (ver abaixo). |
+| Tamanho da rodada | 5 requisições, 1 por segundo | São 30 requisições por hora, muito abaixo do limite ético do enunciado. |
+| Duração | De 26/11 a 03/12/2026, o dia da entrega (`DATA_FIM` no workflow) | A coleta contínua cobre a tarde de 02/12 e o dia 03/12: cerca de 30 a 50 rodadas no horário comercial e 45 a 60 fora dele. |
 | Onde ficam os dados | `LAB05/dados/coleta.csv`, no branch `lab05-dados` | Os commits automáticos de cada hora ficam fora do master, e ninguém precisa dar pull antes de cada push. |
 | Unidade de análise | A rodada (por exemplo, a mediana das 5 requisições) | Requisições do mesmo minuto medem o mesmo estado da rede e não são independentes. Tratá-las como amostras separadas inflaria o poder do teste. |
 | Dias analisados | Segunda a sexta, sem feriados nacionais | É o que a pergunta de pesquisa define. Fins de semana e feriados ficam no CSV e podem entrar em uma análise extra. |
+
+### Correção do agendamento (02/12/2026)
+
+Na primeira semana, o agendamento do GitHub (`schedule`) pulou a maior parte das execuções: foram
+15 rodadas em 6 dias, em vez de cerca de 140. Isso acontece com frequência em repositórios com pouca
+atividade. A correção:
+
+- cada execução fica ativa por até 5h40 (o limite do GitHub é 6h) e faz uma rodada a cada 10 minutos, para compensar o prazo curto;
+- ao terminar, ela dispara a próxima execução (`gh workflow run`), formando uma corrente contínua;
+- o agendamento fica como reserva, a cada 3 horas, caso a corrente se quebre;
+- a coleta para sozinha depois de `DATA_FIM` (03/12/2026).
 
 ### Como acompanhar e encerrar
 
@@ -82,7 +93,7 @@ Foram 10 requisições em sequência, no horário comercial (13h). O resultado e
 
 - **Robôs:** em 19/11/2026, `api.bcb.gov.br/robots.txt` respondeu HTTP 404, ou seja, não há
   restrição declarada. Antes de ativar a coleta completa, confira de novo.
-- **Volume:** no máximo 1 requisição por segundo, e só 5 por hora.
+- **Volume:** no máximo 1 requisição por segundo, e só 30 por hora.
 - **Dados pessoais:** a série consultada é um indicador público e agregado.
 
 ## Comandos

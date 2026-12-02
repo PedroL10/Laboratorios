@@ -1,21 +1,25 @@
-# Coleta horária da latência da API SGS do Banco Central (LAB05).
+# Coleta contínua da latência da API SGS do Banco Central (LAB05).
 #
-# A cada hora, roda uma rodada de 5 requisições (1 por segundo) e acrescenta as linhas em
-# LAB05/dados/coleta.csv no branch `lab05-dados`. Os dados ficam em um branch separado para
-# que os commits automáticos não atrapalhem os pushes no master. No fim da coleta, o grupo
-# copia o CSV para o master.
+# O agendamento do GitHub ("schedule") pulou a maior parte das execuções na primeira semana:
+# foram 15 rodadas em 6 dias, em vez de cerca de 140. Por isso, cada execução agora fica
+# ativa por até 5h40 e faz uma rodada a cada 10 minutos (5 requisições, 1 por segundo). Ao
+# terminar, ela dispara a próxima execução, e o agendamento fica só como reserva.
 #
-# Para pausar a coleta: aba Actions > lab05-coleta > "Disable workflow".
+# Os dados ficam em LAB05/dados/coleta.csv, no branch `lab05-dados`, para que os commits
+# automáticos não atrapalhem os pushes no master.
+#
+# A coleta para sozinha depois de DATA_FIM. Para parar antes:
+# aba Actions > lab05-coleta > "Disable workflow".
 name: lab05-coleta
 
 on:
   schedule:
-    # Minuto 17 de toda hora (UTC). Fugir do minuto 0 reduz atrasos na fila do GitHub.
-    - cron: "17 * * * *"
+    - cron: "17 */3 * * *" # reserva, caso a corrente de execuções se quebre
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: lab05-coleta
@@ -25,11 +29,14 @@ env:
   BRANCH_DADOS: lab05-dados
   ARQUIVO: LAB05/dados/coleta.csv
   ISSUE: "#87" # Issue da coleta: os commits automáticos citam esse número
+  DATA_FIM: "2026-12-03" # último dia de coleta (horário de Brasília), o dia da entrega
+  DURACAO_SEGUNDOS: "20400" # 5h40 por execução, abaixo do limite de 6h do GitHub
+  INTERVALO_SEGUNDOS: "600" # uma rodada a cada 10 minutos
 
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,12 +57,38 @@ jobs:
             git worktree add --orphan -b "$BRANCH_DADOS" "$RUNNER_TEMP/dados"
           fi
 
-      - name: Coleta uma rodada
-        run: python LAB05/scripts/coletar_latencia_bcb.py --n 5 --saida "$RUNNER_TEMP/dados/$ARQUIVO" --origem github-actions
-
-      - name: Salva no branch de dados
+      - name: Coleta uma rodada a cada 10 minutos
         run: |
-          cd "$RUNNER_TEMP/dados"
-          git add "$ARQUIVO"
-          git commit -m "$ISSUE Registra rodada de coleta $(TZ=America/Sao_Paulo date +%Y-%m-%dT%H:%M)"
-          git push origin "$BRANCH_DADOS"
+          fim=$(( $(date +%s) + DURACAO_SEGUNDOS ))
+          while [ "$(date +%s)" -lt "$fim" ]; do
+            if [[ "$(TZ=America/Sao_Paulo date +%F)" > "$DATA_FIM" ]]; then
+              echo "Coleta encerrada: passou de $DATA_FIM."
+              break
+            fi
+            inicio=$(date +%s)
+            python LAB05/scripts/coletar_latencia_bcb.py --n 5 \
+              --saida "$RUNNER_TEMP/dados/$ARQUIVO" --origem github-actions
+            (
+              cd "$RUNNER_TEMP/dados"
+              git add "$ARQUIVO"
+              git commit -q -m "$ISSUE Registra rodada de coleta $(TZ=America/Sao_Paulo date +%Y-%m-%dT%H:%M)"
+              git push -q origin "$BRANCH_DADOS" || echo "Push falhou; a rodada vai no próximo push."
+            )
+            espera=$(( INTERVALO_SEGUNDOS - ($(date +%s) - inicio) ))
+            if [ "$espera" -gt 0 ] && [ $(( $(date +%s) + espera )) -lt "$fim" ]; then
+              sleep "$espera"
+            else
+              break
+            fi
+          done
+
+      - name: Dispara a próxima execução
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$(TZ=America/Sao_Paulo date +%F)" > "$DATA_FIM" ]]; then
+            echo "Coleta encerrada; não dispara outra execução."
+          else
+            gh workflow run lab05-coleta.yml --ref "${{ github.ref_name }}"
+          fi
