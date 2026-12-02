@@ -1,0 +1,350 @@
+{
+  "periodo_coleta": [
+    "2026-11-26",
+    "2026-12-02"
+  ],
+  "ultima_rodada": "2026-12-02T07:53:00-03:00",
+  "dias_coletados": 7,
+  "dias_uteis": 5,
+  "rodadas_total": 15,
+  "requisicoes_total": 75,
+  "status": {
+    "200": 70,
+    "304": 5
+  },
+  "mediana_fim_de_semana_ms": 572.745,
+  "rodadas_fim_de_semana": 6,
+  "limpeza": [
+    {
+      "etapa": "Linhas no CSV",
+      "quantidade": 75
+    },
+    {
+      "etapa": "Coletadas no GitHub Actions",
+      "quantidade": 75
+    },
+    {
+      "etapa": "Em dias úteis",
+      "quantidade": 45
+    },
+    {
+      "etapa": "Com status 200 (usadas na latência)",
+      "quantidade": 40
+    },
+    {
+      "etapa": "Rodadas em dias úteis",
+      "quantidade": 9
+    },
+    {
+      "etapa": "Rodadas com pelo menos 3 respostas 200 (unidade de análise)",
+      "quantidade": 8
+    }
+  ],
+  "descritiva": [
+    {
+      "periodo": "comercial",
+      "rodadas": 2,
+      "requisicoes": 10,
+      "taxa_sucesso": 1.0,
+      "minimo_ms": 247.13,
+      "p25_ms": 663.9575,
+      "mediana_ms": 790.615,
+      "media_ms": 810.7470000000001,
+      "p75_ms": 905.5225,
+      "p95_ms": 1307.4134999999992,
+      "maximo_ms": 1630.77,
+      "acima_1s": 0.1,
+      "mediana_das_rodadas_ms": 784.4449999999999
+    },
+    {
+      "periodo": "fora_comercial",
+      "rodadas": 6,
+      "requisicoes": 35,
+      "taxa_sucesso": 0.8571428571428571,
+      "minimo_ms": 187.52,
+      "p25_ms": 594.5,
+      "mediana_ms": 644.565,
+      "media_ms": 639.2393333333333,
+      "p75_ms": 677.595,
+      "p95_ms": 868.7519999999997,
+      "maximo_ms": 1227.2,
+      "acima_1s": 0.03333333333333333,
+      "mediana_das_rodadas_ms": 631.9749999999999
+    }
+  ],
+  "sensibilidade": [
+    {
+      "cenario": "Principal (todas as rodadas de dias úteis)",
+      "teste": "Mann-Whitney (rodadas)",
+      "n_comercial": 2,
+      "n_fora": 6,
+      "razao_medianas": 1.2412595434946003,
+      "p_valor": 0.2857142857142857
+    },
+    {
+      "cenario": "Sem as rodadas das 12h e 13h (PTAX)",
+      "teste": "Mann-Whitney (rodadas)",
+      "n_comercial": 2,
+      "n_fora": 6,
+      "razao_medianas": 1.2412595434946003,
+      "p_valor": 0.2857142857142857
+    },
+    {
+      "cenario": "Sem os dias com alguma falha",
+      "teste": "Mann-Whitney (rodadas)",
+      "n_comercial": 1,
+      "n_fora": 5,
+      "razao_medianas": 1.008373934226553,
+      "p_valor": null
+    },
+    {
+      "cenario": "Horário comercial de 08h a 19h",
+      "teste": "Mann-Whitney (rodadas)",
+      "n_comercial": 3,
+      "n_fora": 5,
+      "razao_medianas": 1.1320266820390348,
+      "p_valor": 0.07142857142857142
+    },
+    {
+      "cenario": "Um valor por dia e período",
+      "teste": "Wilcoxon pareado por dia",
+      "n_comercial": 2,
+      "n_fora": 2,
+      "razao_medianas": 1.2655178081833935,
+      "p_valor": null
+    }
+  ],
+  "perfil_horario": [
+    {
+      "hora": 0,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 1,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 2,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 3,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 4,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 5,
+      "rodadas": 1,
+      "mediana_ms": 656.8,
+      "p25_ms": 656.8,
+      "p75_ms": 656.8
+    },
+    {
+      "hora": 6,
+      "rodadas": 1,
+      "mediana_ms": 592.13,
+      "p25_ms": 592.13,
+      "p75_ms": 592.13
+    },
+    {
+      "hora": 7,
+      "rodadas": 1,
+      "mediana_ms": 607.15,
+      "p25_ms": 607.15,
+      "p75_ms": 607.15
+    },
+    {
+      "hora": 8,
+      "rodadas": 1,
+      "mediana_ms": 687.31,
+      "p25_ms": 687.31,
+      "p75_ms": 687.31
+    },
+    {
+      "hora": 9,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 10,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 11,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 12,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 13,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 14,
+      "rodadas": 1,
+      "mediana_ms": 662.3,
+      "p25_ms": 662.3,
+      "p75_ms": 662.3
+    },
+    {
+      "hora": 15,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 16,
+      "rodadas": 1,
+      "mediana_ms": 906.59,
+      "p25_ms": 906.59,
+      "p75_ms": 906.59
+    },
+    {
+      "hora": 17,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 18,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 19,
+      "rodadas": 1,
+      "mediana_ms": 391.53,
+      "p25_ms": 391.53,
+      "p75_ms": 391.53
+    },
+    {
+      "hora": 20,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 21,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    },
+    {
+      "hora": 22,
+      "rodadas": 1,
+      "mediana_ms": 662.32,
+      "p25_ms": 662.32,
+      "p75_ms": 662.32
+    },
+    {
+      "hora": 23,
+      "rodadas": 0,
+      "mediana_ms": null,
+      "p25_ms": null,
+      "p75_ms": null
+    }
+  ],
+  "impacto": {
+    "consultas_por_dia": 540,
+    "segundos_extras_por_dia": 82.33380000000001,
+    "minutos_extras_por_mes": 28.816830000000003,
+    "acima_1s_por_mil_comercial": 100.0,
+    "acima_1s_por_mil_fora": 33.333333333333336,
+    "mediana_piloto_ms": 210.265,
+    "mediana_nuvem_ms": 717.59,
+    "downloads_python_bcb_mes": 78019,
+    "downloads_pypi_mes": 82232,
+    "downloads_cran_ano": 23529
+  },
+  "figuras": {
+    "cobertura": "resultados/figuras/cobertura.png",
+    "perfil_horario": "resultados/figuras/perfil_horario.png",
+    "ecdf": "resultados/figuras/ecdf.png",
+    "serie_temporal": "resultados/figuras/serie_temporal.png"
+  },
+  "principal": {
+    "n_comercial": 2,
+    "n_fora": 6,
+    "u": 10.0,
+    "p_valor": 0.2857142857142857,
+    "prob_superioridade": 0.8333333333333334,
+    "r_rank_biserial": 0.6666666666666667,
+    "mediana_comercial_ms": 784.4449999999999,
+    "mediana_fora_ms": 631.9749999999999,
+    "razao_medianas": 1.2412595434946003,
+    "diferenca_ms": 152.47000000000003,
+    "razao_ic": [
+      0.9999698031163182,
+      1.5310658132504686
+    ],
+    "diferenca_ic": [
+      -0.020000000000095497,
+      314.46000000000004
+    ],
+    "rejeita_h0": false,
+    "efeito_minimo_detectavel": 1.6193896365925509
+  },
+  "welch_log": {
+    "t": 1.5286724870530597,
+    "p_valor": 0.29092492399906744,
+    "razao_medias_geometricas": 1.3138452305088002
+  },
+  "secundarias": {
+    "p95_comercial_ms": 1307.4134999999992,
+    "p95_fora_ms": 868.7519999999997,
+    "p95_diferenca_ic": [
+      -253.49299999999914,
+      824.6265999999974
+    ],
+    "p95_p_valor": 0.2593703148425787,
+    "fisher": {
+      "falhas": 5,
+      "p_valor": 0.5714375748408648,
+      "testado": true
+    },
+    "holm": {
+      "p95": 0.5187406296851574,
+      "sucesso": 0.5714375748408648
+    }
+  }
+}

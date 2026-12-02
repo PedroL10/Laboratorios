@@ -1,0 +1,3 @@
+periodo,rodadas,requisicoes,taxa_sucesso,minimo_ms,p25_ms,mediana_ms,media_ms,p75_ms,p95_ms,maximo_ms,acima_1s,mediana_das_rodadas_ms
+comercial,2,10,1.0,247.13,663.9575,790.615,810.747,905.5225,1307.4135,1630.77,0.1,784.445
+fora_comercial,6,35,0.8571,187.52,594.5,644.565,639.2393,677.595,868.752,1227.2,0.0333,631.975

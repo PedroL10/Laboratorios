@@ -1,0 +1,7 @@
+etapa,quantidade
+Linhas no CSV,75
+Coletadas no GitHub Actions,75
+Em dias úteis,45
+Com status 200 (usadas na latência),40
+Rodadas em dias úteis,9
+Rodadas com pelo menos 3 respostas 200 (unidade de análise),8
