@@ -1,5 +1,9 @@
 # Classificação do estudo nas 7 categorias de pesquisa (primeira versão)
 
+> A versão revisada, da Sprint 3, está na seção 3.1 do
+> [relatório](../entregas/relatorio.pdf). As classificações se mantiveram; a revisão acrescentou o
+> efeito da coleta na nuvem e do problema de agendamento.
+
 Primeira versão, da Sprint 1. Ela será revisada na Sprint 3, depois da coleta completa
 (seção 7 do enunciado). O estudo é o descrito em
 [decisao_software_caminho.md](decisao_software_caminho.md): medir de fora a latência da API SGS
