@@ -159,3 +159,8 @@ rodada,timestamp,data,dia_semana,hora,periodo,latencia_ms,status_http,bytes,erro
 2026-12-03T11:33:54-03:00,2026-12-03T11:33:58-03:00,2026-12-03,3,11,comercial,629.62,200,40,,github-actions
 2026-12-03T11:33:54-03:00,2026-12-03T11:33:59-03:00,2026-12-03,3,11,comercial,627.38,200,40,,github-actions
 2026-12-03T11:33:54-03:00,2026-12-03T11:34:01-03:00,2026-12-03,3,11,comercial,604.55,200,40,,github-actions
+2026-12-03T11:43:54-03:00,2026-12-03T11:43:54-03:00,2026-12-03,3,11,comercial,817.75,304,,HTTP Error 304: Not Modified,github-actions
+2026-12-03T11:43:54-03:00,2026-12-03T11:43:56-03:00,2026-12-03,3,11,comercial,628.62,304,,HTTP Error 304: Not Modified,github-actions
+2026-12-03T11:43:54-03:00,2026-12-03T11:43:57-03:00,2026-12-03,3,11,comercial,656.4,304,,HTTP Error 304: Not Modified,github-actions
+2026-12-03T11:43:54-03:00,2026-12-03T11:43:59-03:00,2026-12-03,3,11,comercial,610.63,304,,HTTP Error 304: Not Modified,github-actions
+2026-12-03T11:43:54-03:00,2026-12-03T11:44:01-03:00,2026-12-03,3,11,comercial,623.09,304,,HTTP Error 304: Not Modified,github-actions
