@@ -3,13 +3,13 @@
     "2026-11-26",
     "2026-12-02"
   ],
-  "ultima_rodada": "2026-12-02T07:53:00-03:00",
+  "ultima_rodada": "2026-12-02T11:36:21-03:00",
   "dias_coletados": 7,
   "dias_uteis": 5,
-  "rodadas_total": 15,
-  "requisicoes_total": 75,
+  "rodadas_total": 16,
+  "requisicoes_total": 80,
   "status": {
-    "200": 70,
+    "200": 75,
     "304": 5
   },
   "mediana_fim_de_semana_ms": 572.745,
@@ -17,44 +17,44 @@
   "limpeza": [
     {
       "etapa": "Linhas no CSV",
-      "quantidade": 75
+      "quantidade": 80
     },
     {
       "etapa": "Coletadas no GitHub Actions",
-      "quantidade": 75
+      "quantidade": 80
     },
     {
       "etapa": "Em dias úteis",
-      "quantidade": 45
+      "quantidade": 50
     },
     {
       "etapa": "Com status 200 (usadas na latência)",
-      "quantidade": 40
+      "quantidade": 45
     },
     {
       "etapa": "Rodadas em dias úteis",
-      "quantidade": 9
+      "quantidade": 10
     },
     {
       "etapa": "Rodadas com pelo menos 3 respostas 200 (unidade de análise)",
-      "quantidade": 8
+      "quantidade": 9
     }
   ],
   "descritiva": [
     {
       "periodo": "comercial",
-      "rodadas": 2,
-      "requisicoes": 10,
+      "rodadas": 3,
+      "requisicoes": 15,
       "taxa_sucesso": 1.0,
       "minimo_ms": 247.13,
-      "p25_ms": 663.9575,
-      "mediana_ms": 790.615,
-      "media_ms": 810.7470000000001,
-      "p75_ms": 905.5225,
-      "p95_ms": 1307.4134999999992,
+      "p25_ms": 665.615,
+      "mediana_ms": 808.9,
+      "media_ms": 777.4486666666666,
+      "p75_ms": 897.35,
+      "p95_ms": 1127.7709999999993,
       "maximo_ms": 1630.77,
-      "acima_1s": 0.1,
-      "mediana_das_rodadas_ms": 784.4449999999999
+      "acima_1s": 0.06666666666666667,
+      "mediana_das_rodadas_ms": 808.9
     },
     {
       "periodo": "fora_comercial",
@@ -76,41 +76,41 @@
     {
       "cenario": "Principal (todas as rodadas de dias úteis)",
       "teste": "Mann-Whitney (rodadas)",
-      "n_comercial": 2,
+      "n_comercial": 3,
       "n_fora": 6,
-      "razao_medianas": 1.2412595434946003,
-      "p_valor": 0.2857142857142857
+      "razao_medianas": 1.2799556944499388,
+      "p_valor": 0.09523809523809523
     },
     {
       "cenario": "Sem as rodadas das 12h e 13h (PTAX)",
       "teste": "Mann-Whitney (rodadas)",
-      "n_comercial": 2,
+      "n_comercial": 3,
       "n_fora": 6,
-      "razao_medianas": 1.2412595434946003,
-      "p_valor": 0.2857142857142857
+      "razao_medianas": 1.2799556944499388,
+      "p_valor": 0.09523809523809523
     },
     {
       "cenario": "Sem os dias com alguma falha",
       "teste": "Mann-Whitney (rodadas)",
-      "n_comercial": 1,
+      "n_comercial": 2,
       "n_fora": 5,
-      "razao_medianas": 1.008373934226553,
-      "p_valor": null
+      "razao_medianas": 1.119975639464068,
+      "p_valor": 0.38095238095238093
     },
     {
       "cenario": "Horário comercial de 08h a 19h",
       "teste": "Mann-Whitney (rodadas)",
-      "n_comercial": 3,
+      "n_comercial": 4,
       "n_fora": 5,
-      "razao_medianas": 1.1320266820390348,
-      "p_valor": 0.07142857142857142
+      "razao_medianas": 1.2321584451947625,
+      "p_valor": 0.031746031746031744
     },
     {
       "cenario": "Um valor por dia e período",
       "teste": "Wilcoxon pareado por dia",
-      "n_comercial": 2,
-      "n_fora": 2,
-      "razao_medianas": 1.2655178081833935,
+      "n_comercial": 3,
+      "n_fora": 3,
+      "razao_medianas": 1.33229020835049,
       "p_valor": null
     }
   ],
@@ -194,10 +194,10 @@
     },
     {
       "hora": 11,
-      "rodadas": 0,
-      "mediana_ms": null,
-      "p25_ms": null,
-      "p75_ms": null
+      "rodadas": 1,
+      "mediana_ms": 808.9,
+      "p25_ms": 808.9,
+      "p75_ms": 808.9
     },
     {
       "hora": 12,
@@ -286,12 +286,12 @@
   ],
   "impacto": {
     "consultas_por_dia": 540,
-    "segundos_extras_por_dia": 82.33380000000001,
-    "minutos_extras_por_mes": 28.816830000000003,
-    "acima_1s_por_mil_comercial": 100.0,
+    "segundos_extras_por_dia": 95.53950000000005,
+    "minutos_extras_por_mes": 33.438825000000016,
+    "acima_1s_por_mil_comercial": 66.66666666666667,
     "acima_1s_por_mil_fora": 33.333333333333336,
     "mediana_piloto_ms": 210.265,
-    "mediana_nuvem_ms": 717.59,
+    "mediana_nuvem_ms": 726.7325000000001,
     "downloads_python_bcb_mes": 78019,
     "downloads_pypi_mes": 82232,
     "downloads_cran_ano": 23529
@@ -303,16 +303,16 @@
     "serie_temporal": "resultados/figuras/serie_temporal.png"
   },
   "principal": {
-    "n_comercial": 2,
+    "n_comercial": 3,
     "n_fora": 6,
-    "u": 10.0,
-    "p_valor": 0.2857142857142857,
-    "prob_superioridade": 0.8333333333333334,
-    "r_rank_biserial": 0.6666666666666667,
-    "mediana_comercial_ms": 784.4449999999999,
+    "u": 16.0,
+    "p_valor": 0.09523809523809523,
+    "prob_superioridade": 0.8888888888888888,
+    "r_rank_biserial": 0.7777777777777777,
+    "mediana_comercial_ms": 808.9,
     "mediana_fora_ms": 631.9749999999999,
-    "razao_medianas": 1.2412595434946003,
-    "diferenca_ms": 152.47000000000003,
+    "razao_medianas": 1.2799556944499388,
+    "diferenca_ms": 176.92500000000007,
     "razao_ic": [
       0.9999698031163182,
       1.5310658132504686
@@ -322,29 +322,29 @@
       314.46000000000004
     ],
     "rejeita_h0": false,
-    "efeito_minimo_detectavel": 1.6193896365925509
+    "efeito_minimo_detectavel": 1.4731324762516875
   },
   "welch_log": {
-    "t": 1.5286724870530597,
-    "p_valor": 0.29092492399906744,
-    "razao_medias_geometricas": 1.3138452305088002
+    "t": 2.2957754138557434,
+    "p_valor": 0.06682194983746678,
+    "razao_medias_geometricas": 1.3327996624677694
   },
   "secundarias": {
-    "p95_comercial_ms": 1307.4134999999992,
+    "p95_comercial_ms": 1127.7709999999993,
     "p95_fora_ms": 868.7519999999997,
     "p95_diferenca_ic": [
-      -253.49299999999914,
-      824.6265999999974
+      -350.93600000000004,
+      811.78
     ],
-    "p95_p_valor": 0.2593703148425787,
+    "p95_p_valor": 0.3823088455772114,
     "fisher": {
       "falhas": 5,
-      "p_valor": 0.5714375748408648,
+      "p_valor": 0.30495903264173385,
       "testado": true
     },
     "holm": {
-      "p95": 0.5187406296851574,
-      "sucesso": 0.5714375748408648
+      "p95": 0.6099180652834677,
+      "sucesso": 0.6099180652834677
     }
   }
 }

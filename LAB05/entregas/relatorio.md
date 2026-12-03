@@ -6,7 +6,7 @@ Engenharia de Software, 6º período · Prof. Danilo Maia
 **Grupo:** Pedro (Planejamento e Método), Enrico Bessa (Instrumentação e Operação) e Péricles
 Pires (Análise e Impacto) · Versão de 02/12/2026 · Repositório: https://github.com/PedroL10/Laboratorios/tree/master/LAB05
 
-> **Resultado preliminar.** Esta versão usa os dados coletados até 02/12/2026: 2
+> **Resultado preliminar.** Esta versão usa os dados coletados até 02/12/2026: 3
 > rodadas no horário comercial e 6 fora dele, em dias úteis. O plano pede pelo menos
 > 30 rodadas em cada período. A coleta continua até
 > 03/12/2026, e o comando `python -m analise --atualizar` refaz a análise e este
@@ -18,7 +18,7 @@ Medimos de fora, como um usuário comum, o tempo de resposta da API SGS do Banco
 para consultar a cotação do dólar, a Selic e outros indicadores. A pergunta era se a API fica
 mais lenta no horário comercial (09h–18h) do que fora dele, em dias úteis. Uma automação no
 GitHub Actions fez rodadas de 5 requisições ao longo do dia, entre 26/11/2026 e 02/12/2026, somando
-15 rodadas e 75 requisições. No horário comercial, a mediana das rodadas foi 784 ms, contra 632 ms fora dele: 24% mais alta. O Mann-Whitney não rejeitou H0 (p = 0,286, α = 0,05): a diferença pode ser acaso. Com 2 e 6 rodadas, o estudo só detectaria, com 80% de poder, uma diferença de pelo menos 62%.
+16 rodadas e 80 requisições. No horário comercial, a mediana das rodadas foi 809 ms, contra 632 ms fora dele: 28% mais alta. O Mann-Whitney não rejeitou H0 (p = 0,095, α = 0,05): a diferença pode ser acaso. Com 3 e 6 rodadas, o estudo só detectaria, com 80% de poder, uma diferença de pelo menos 47%.
 A taxa de sucesso foi de 100,0% no horário comercial e
 85,7% fora dele. O estudo é observacional: mostra associação com o
 horário, não a causa.
@@ -95,8 +95,8 @@ requisições do mesmo minuto medem o mesmo estado da rede e não são independe
 
 **Operação:** a coleta roda no GitHub Actions, e não em casa, para que a internet doméstica (mais
 lenta à noite) não se confunda com o horário. Na primeira semana, o agendamento do GitHub pulou a
-maior parte das execuções: foram 15 rodadas em 7 dias, cerca
-de 2,1 por dia, em vez de 24. Em 02/12/2026 a coleta passou a usar
+maior parte das execuções: foram 16 rodadas em 7 dias, cerca
+de 2,3 por dia, em vez de 24. Em 02/12/2026 a coleta passou a usar
 execuções longas, de até 5h40, com uma rodada a cada 10 minutos, e cada execução dispara a
 seguinte. Com a correção, a coleta passa a fazer 144 rodadas por dia.
 
@@ -107,14 +107,14 @@ indicador público); o domínio `api.bcb.gov.br` não tem `robots.txt` (resposta
 
 | Etapa | Quantidade |
 | --- | --- |
-| Linhas no CSV | 75 |
-| Coletadas no GitHub Actions | 75 |
-| Em dias úteis | 45 |
-| Com status 200 (usadas na latência) | 40 |
-| Rodadas em dias úteis | 9 |
-| Rodadas com pelo menos 3 respostas 200 (unidade de análise) | 8 |
+| Linhas no CSV | 80 |
+| Coletadas no GitHub Actions | 80 |
+| Em dias úteis | 50 |
+| Com status 200 (usadas na latência) | 45 |
+| Rodadas em dias úteis | 10 |
+| Rodadas com pelo menos 3 respostas 200 (unidade de análise) | 9 |
 
-Entre todas as requisições na nuvem: 70 com status 200, 5 com status 304. O status 304 ("não modificado") apareceu numa
+Entre todas as requisições na nuvem: 75 com status 200, 5 com status 304. O status 304 ("não modificado") apareceu numa
 rodada inteira, sem que o cliente tivesse pedido cache. É uma resposta sem corpo, então fica fora
 da latência e conta como resposta diferente de 200 na taxa de sucesso.
 
@@ -161,15 +161,15 @@ correção. Fins de semana entram na série, mas não no teste.
 
 | Medida (dias úteis) | Horário comercial | Fora do horário comercial |
 | --- | --- | --- |
-| Rodadas | 2 | 6 |
-| Requisições | 10 | 35 |
+| Rodadas | 3 | 6 |
+| Requisições | 15 | 35 |
 | Taxa de sucesso (status 200) | 100,0% | 85,7% |
-| Mediana da latência | 791 ms | 645 ms |
-| Média da latência | 811 ms | 639 ms |
-| p95 da latência | 1.307 ms | 869 ms |
+| Mediana da latência | 809 ms | 645 ms |
+| Média da latência | 777 ms | 639 ms |
+| p95 da latência | 1.128 ms | 869 ms |
 | Máximo | 1.631 ms | 1.227 ms |
-| Requisições acima de 1 s | 10,0% | 3,3% |
-| Mediana das rodadas (M3) | 784 ms | 632 ms |
+| Requisições acima de 1 s | 6,7% | 3,3% |
+| Mediana das rodadas (M3) | 809 ms | 632 ms |
 
 A média fica acima da mediana nos dois períodos: a latência é assimétrica à direita, como no
 piloto. Isso confirma a escolha da mediana e do p95.
@@ -189,18 +189,18 @@ diferença de mediana; na linha de 0,95, é a diferença na cauda.
 
 ### 4.3 Teste da hipótese principal (Q4)
 
-No horário comercial, a mediana das rodadas foi 784 ms, contra 632 ms fora dele: 24% mais alta. O Mann-Whitney não rejeitou H0 (p = 0,286, α = 0,05): a diferença pode ser acaso. Com 2 e 6 rodadas, o estudo só detectaria, com 80% de poder, uma diferença de pelo menos 62%.
+No horário comercial, a mediana das rodadas foi 809 ms, contra 632 ms fora dele: 28% mais alta. O Mann-Whitney não rejeitou H0 (p = 0,095, α = 0,05): a diferença pode ser acaso. Com 3 e 6 rodadas, o estudo só detectaria, com 80% de poder, uma diferença de pelo menos 47%.
 
 | Medida | Valor |
 | --- | --- |
-| Rodadas (comercial × fora) | 2 × 6 |
-| Mann-Whitney | U = 10,0, p = 0,286 |
-| Razão das medianas (comercial ÷ fora) | 1,24 (IC 95%: 1,00 a 1,53) |
-| Diferença das medianas | 152 ms (IC 95%: -0 ms a 314 ms) |
-| Probabilidade de superioridade | 83% das comparações têm a rodada comercial mais lenta |
-| r de rank-biserial | 0,67 (grande) |
-| Verificação: t de Welch no log | p = 0,291; razão das médias geométricas 1,31 |
-| Efeito mínimo detectável (80% de poder) | 62% mais alta |
+| Rodadas (comercial × fora) | 3 × 6 |
+| Mann-Whitney | U = 16,0, p = 0,095 |
+| Razão das medianas (comercial ÷ fora) | 1,28 (IC 95%: 1,00 a 1,53) |
+| Diferença das medianas | 177 ms (IC 95%: -0 ms a 314 ms) |
+| Probabilidade de superioridade | 89% das comparações têm a rodada comercial mais lenta |
+| r de rank-biserial | 0,78 (grande) |
+| Verificação: t de Welch no log | p = 0,067; razão das médias geométricas 1,33 |
+| Efeito mínimo detectável (80% de poder) | 47% mais alta |
 
 O efeito mínimo detectável usa a variação real entre as rodadas coletadas. No plano de análise, a
 simulação calibrada com o piloto previa detectar 20% com cerca de 80% de poder usando 90 e 150
@@ -208,19 +208,19 @@ rodadas.
 
 ### 4.4 Cauda, disponibilidade e sensibilidade (Q2 e Q3)
 
-- **p95:** 1.307 ms no horário comercial e 869 ms fora dele.
-  Diferença com IC 95% de -253 ms a 825 ms; permutação,
-  p = 0,259; ajustado por Holm, p = 0,519.
+- **p95:** 1.128 ms no horário comercial e 869 ms fora dele.
+  Diferença com IC 95% de -351 ms a 812 ms; permutação,
+  p = 0,382; ajustado por Holm, p = 0,610.
 - **Taxa de sucesso:** 100,0% × 85,7%
-  (teste exato de Fisher, p = 0,571; ajustado por Holm, p = 0,571).
+  (teste exato de Fisher, p = 0,305; ajustado por Holm, p = 0,610).
 
 | Cenário | Teste | Rodadas | Razão das medianas | p-valor |
 | --- | --- | --- | --- | --- |
-| Principal (todas as rodadas de dias úteis) | Mann-Whitney (rodadas) | 2 × 6 | 1,24 | p = 0,286 |
-| Sem as rodadas das 12h e 13h (PTAX) | Mann-Whitney (rodadas) | 2 × 6 | 1,24 | p = 0,286 |
-| Sem os dias com alguma falha | Mann-Whitney (rodadas) | 1 × 5 | 1,01 | não calculado (dados insuficientes) |
-| Horário comercial de 08h a 19h | Mann-Whitney (rodadas) | 3 × 5 | 1,13 | p = 0,071 |
-| Um valor por dia e período | Wilcoxon pareado por dia | 2 × 2 | 1,27 | não calculado (dados insuficientes) |
+| Principal (todas as rodadas de dias úteis) | Mann-Whitney (rodadas) | 3 × 6 | 1,28 | p = 0,095 |
+| Sem as rodadas das 12h e 13h (PTAX) | Mann-Whitney (rodadas) | 3 × 6 | 1,28 | p = 0,095 |
+| Sem os dias com alguma falha | Mann-Whitney (rodadas) | 2 × 5 | 1,12 | p = 0,381 |
+| Horário comercial de 08h a 19h | Mann-Whitney (rodadas) | 4 × 5 | 1,23 | p = 0,032 |
+| Um valor por dia e período | Wilcoxon pareado por dia | 3 × 3 | 1,33 | não calculado (dados insuficientes) |
 
 A conclusão é mais confiável quando a razão e a decisão se mantêm nos cenários. Com poucos dados,
 alguns cenários ainda não têm rodadas suficientes para o teste.
@@ -229,9 +229,9 @@ alguns cenários ainda não têm rodadas suficientes para o teste.
 
 | Expectativa (26/11/2026) | Resultado | Avaliação |
 | --- | --- | --- |
-| Horário comercial mais lento | Razão das medianas: 1,24 | Inconclusivo: mesma direção, mas sem significância |
-| Diferença de mediana de até 20% | Diferença: 24% mais alta | Não confirmado: diferença maior que 20% |
-| Diferença maior no p95 do que na mediana | p95: 439 ms × mediana: 152 ms | Confirmado |
+| Horário comercial mais lento | Razão das medianas: 1,28 | Inconclusivo: mesma direção, mas sem significância |
+| Diferença de mediana de até 20% | Diferença: 28% mais alta | Não confirmado: diferença maior que 20% |
+| Diferença maior no p95 do que na mediana | p95: 259 ms × mediana: 177 ms | Confirmado |
 | Taxa de sucesso igual, perto de 100% | 100,0% × 85,7% | Confirmado |
 
 ## 5. Ameaças à validade (revisadas com os dados)
@@ -240,12 +240,12 @@ alguns cenários ainda não têm rodadas suficientes para o teste.
 | --- | --- | --- | --- |
 | Conclusão | Requisições da mesma rodada não são independentes | Rodada como unidade de análise | Mitigada |
 | Conclusão | Rodadas do mesmo dia se parecem | Bootstrap por dia e Wilcoxon pareado por dia | Parcial |
-| Conclusão | Pouco poder | Coleta contínua; efeito mínimo detectável relatado | Ainda presente: só 2 rodadas comerciais |
+| Conclusão | Pouco poder | Coleta contínua; efeito mínimo detectável relatado | Ainda presente: só 3 rodadas comerciais |
 | Conclusão | Múltiplas comparações | Uma hipótese principal; Holm nas secundárias | Mitigada |
 | Interna | Rede de casa mais lenta à noite | Coleta no GitHub Actions | Mitigada |
 | Interna | Carga da nuvem também varia com o horário | Declarada; não há como separar | Aceita |
 | Interna | Divulgação da PTAX por volta das 13h | Cenário sem 12h e 13h | Verificada na sensibilidade |
-| Interna | Agendamento irregular do GitHub | Contagem de rodadas por dia; execuções longas desde 02/12 | **Ocorreu**: 15 rodadas em 7 dias; corrigido |
+| Interna | Agendamento irregular do GitHub | Contagem de rodadas por dia; execuções longas desde 02/12 | **Ocorreu**: 16 rodadas em 7 dias; corrigido |
 | Interna | Respostas anômalas da API | Registro do status; status 304 fora da latência | Ocorreu uma rodada com 304 |
 | Construto | Latência no cliente inclui rede, DNS e TLS | Declarado: medimos a experiência de quem consome | Aceita |
 | Construto | Um único endpoint leve (40 bytes) | Declarado como limite | Aceita |
@@ -256,23 +256,23 @@ alguns cenários ainda não têm rodadas suficientes para o teste.
 ## 6. Impacto para quem usa a API
 
 - **Por consulta:** no horário comercial, cada consulta esperou, em mediana,
-  152 ms a mais que fora dele.
+  177 ms a mais que fora dele.
 - **Para um sistema típico:** um sistema que atualiza uma cotação uma vez por minuto faz
   540 consultas no horário comercial de um dia útil. Com essa diferença,
-  ele esperaria 82 segundos a
+  ele esperaria 96 segundos a
   mais por dia, cerca de
-  29 minutos por mês.
-- **Consultas lentas:** a cada 1.000 consultas, 100 passaram de
+  33 minutos por mês.
+- **Consultas lentas:** a cada 1.000 consultas, 67 passaram de
   1 s no horário comercial e 33 fora dele. Um segundo é o limite
   em que a espera deixa de parecer imediata para quem está usando um sistema.
 - **A origem da consulta pesou mais que o horário:** o piloto, feito de uma rede doméstica no
   Brasil, teve mediana de 210 ms; a coleta na nuvem do GitHub, fora do
-  Brasil, ficou em 718 ms. A comparação é só indicativa (outro dia, outra
+  Brasil, ficou em 727 ms. A comparação é só indicativa (outro dia, outra
   rede, 10 requisições), mas sugere que hospedar o sistema perto da API importa mais do que evitar
   o horário comercial.
 
 **Recomendação prática:** quem integra a API deve configurar timeout e novas tentativas pensando
-no p95 (1.307 ms), e não na mediana, e guardar
+no p95 (1.128 ms), e não na mediana, e guardar
 em cache valores que mudam uma vez por dia, como a PTAX.
 
 **O que não é possível afirmar:**
@@ -288,7 +288,7 @@ em cache valores que mudam uma vez por dia, como a PTAX.
 
 ## 7. Conclusões e limitações
 
-**O que o estudo mostrou:** No horário comercial, a mediana das rodadas foi 784 ms, contra 632 ms fora dele: 24% mais alta. O Mann-Whitney não rejeitou H0 (p = 0,286, α = 0,05): a diferença pode ser acaso. Com 2 e 6 rodadas, o estudo só detectaria, com 80% de poder, uma diferença de pelo menos 62%. A API respondeu com sucesso em
+**O que o estudo mostrou:** No horário comercial, a mediana das rodadas foi 809 ms, contra 632 ms fora dele: 28% mais alta. O Mann-Whitney não rejeitou H0 (p = 0,095, α = 0,05): a diferença pode ser acaso. Com 3 e 6 rodadas, o estudo só detectaria, com 80% de poder, uma diferença de pelo menos 47%. A API respondeu com sucesso em
 100,0% e 85,7% das requisições, e a latência é
 assimétrica, com uma cauda que chega a 1.631 ms.
 

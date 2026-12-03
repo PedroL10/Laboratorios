@@ -1,6 +1,6 @@
 cenario,teste,n_comercial,n_fora,razao_medianas,p_valor
-Principal (todas as rodadas de dias úteis),Mann-Whitney (rodadas),2,6,1.2413,0.2857
-Sem as rodadas das 12h e 13h (PTAX),Mann-Whitney (rodadas),2,6,1.2413,0.2857
-Sem os dias com alguma falha,Mann-Whitney (rodadas),1,5,1.0084,
-Horário comercial de 08h a 19h,Mann-Whitney (rodadas),3,5,1.132,0.0714
-Um valor por dia e período,Wilcoxon pareado por dia,2,2,1.2655,
+Principal (todas as rodadas de dias úteis),Mann-Whitney (rodadas),3,6,1.28,0.0952
+Sem as rodadas das 12h e 13h (PTAX),Mann-Whitney (rodadas),3,6,1.28,0.0952
+Sem os dias com alguma falha,Mann-Whitney (rodadas),2,5,1.12,0.381
+Horário comercial de 08h a 19h,Mann-Whitney (rodadas),4,5,1.2322,0.0317
+Um valor por dia e período,Wilcoxon pareado por dia,3,3,1.3323,

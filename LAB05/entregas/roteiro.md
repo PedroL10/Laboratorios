@@ -40,7 +40,7 @@ A gente mediu de fora, como um usuário comum. Um script em Python consulta o ú
 ## Slide 5: Problema na coleta
 **Enrico** · cerca de 45 s
 
-Aqui tivemos um problema real. Na primeira semana, o GitHub pulou a maior parte dos agendamentos: vieram só 15 rodadas em 7 dias, quando esperávamos cerca de 24 por dia. A gente percebeu contando as rodadas por dia. A correção foi deixar cada execução ativa por quase 6 horas, com uma rodada a cada 10 minutos, e fazer cada uma disparar a próxima. Com a correção, a coleta passa a fazer 144 rodadas por dia. Isso entra como ameaça à validade interna, e está documentado.
+Aqui tivemos um problema real. Na primeira semana, o GitHub pulou a maior parte dos agendamentos: vieram só 16 rodadas em 7 dias, quando esperávamos cerca de 24 por dia. A gente percebeu contando as rodadas por dia. A correção foi deixar cada execução ativa por quase 6 horas, com uma rodada a cada 10 minutos, e fazer cada uma disparar a próxima. Com a correção, a coleta passa a fazer 144 rodadas por dia. Isso entra como ameaça à validade interna, e está documentado.
 
 ## Slide 6: Classificação
 **Pedro** · cerca de 40 s
@@ -55,7 +55,7 @@ Reaproveitamos bastante dos labs anteriores: a coleta automatizada via API e o G
 ## Slide 8: Dados coletados
 **Enrico** · cerca de 40 s
 
-Coletamos de 26/11/2026 a 02/12/2026. Nos dias úteis, ficaram 2 rodadas no horário comercial e 6 fora dele. A taxa de sucesso foi de 100,0% e 85,7%. Uma rodada inteira voltou com status 304, sem corpo, que tiramos da latência. A mediana foi de 791 ms no horário comercial e 645 ms fora dele, e a média fica acima da mediana: a latência é assimétrica.
+Coletamos de 26/11/2026 a 02/12/2026. Nos dias úteis, ficaram 3 rodadas no horário comercial e 6 fora dele. A taxa de sucesso foi de 100,0% e 85,7%. Uma rodada inteira voltou com status 304, sem corpo, que tiramos da latência. A mediana foi de 809 ms no horário comercial e 645 ms fora dele, e a média fica acima da mediana: a latência é assimétrica.
 
 ## Slide 9: Latência ao longo do dia
 **Péricles** · cerca de 40 s
@@ -65,12 +65,12 @@ Esse gráfico mostra cada rodada por hora do dia, e a linha liga as medianas. A 
 ## Slide 10: Teste
 **Péricles** · cerca de 50 s
 
-Usamos o Mann-Whitney sobre as medianas das rodadas, escolhido no plano porque combina com a nossa H0 e resiste a picos, como vimos no LAB04. A mediana das rodadas foi 24% mais alta no horário comercial, uma razão de 1,24. O Mann-Whitney deu p = 0,286. Como é maior que 0,05, não rejeitamos H0: essa diferença pode ser acaso. E isso não quer dizer que não existe diferença: com esses dados, só detectaríamos uma diferença de pelo menos 62%. Um aviso: estes números ainda são preliminares, com 2 rodadas comerciais e 6 fora do horário, porque a coleta segue até 03/12.
+Usamos o Mann-Whitney sobre as medianas das rodadas, escolhido no plano porque combina com a nossa H0 e resiste a picos, como vimos no LAB04. A mediana das rodadas foi 28% mais alta no horário comercial, uma razão de 1,28. O Mann-Whitney deu p = 0,095. Como é maior que 0,05, não rejeitamos H0: essa diferença pode ser acaso. E isso não quer dizer que não existe diferença: com esses dados, só detectaríamos uma diferença de pelo menos 47%. Um aviso: estes números ainda são preliminares, com 3 rodadas comerciais e 6 fora do horário, porque a coleta segue até 03/12.
 
 ## Slide 11: Cauda e sensibilidade
 **Péricles** · cerca de 40 s
 
-Nas secundárias, o p95 foi de 1.307 ms no horário comercial e 869 ms fora dele, e a taxa de sucesso foi parecida. A tabela mostra se a conclusão muda quando tiramos as 12h e 13h da PTAX, os dias com falha, quando mudamos o corte para 8h às 19h, ou quando usamos um valor por dia. Se a razão se mantém, o resultado é mais confiável.
+Nas secundárias, o p95 foi de 1.128 ms no horário comercial e 869 ms fora dele, e a taxa de sucesso foi parecida. A tabela mostra se a conclusão muda quando tiramos as 12h e 13h da PTAX, os dias com falha, quando mudamos o corte para 8h às 19h, ou quando usamos um valor por dia. Se a razão se mantém, o resultado é mais confiável.
 
 ## Slide 12: Ameaças
 **Pedro** · cerca de 45 s
@@ -80,12 +80,12 @@ Revisamos as ameaças com os dados. De conclusão: requisições da mesma rodada
 ## Slide 13: Impacto
 **Péricles** · cerca de 45 s
 
-Para quem usa: no horário comercial, cada consulta esperou, em mediana, 152 ms a mais. Para um sistema que consulta uma vez por minuto, isso dá cerca de 29 minutos por mês. Mas o dado mais interessante é outro: da nuvem, fora do Brasil, a mediana foi 718 ms; no piloto, feito daqui, foi 210 ms. A localização do sistema parece pesar mais que o horário. O que não dá para afirmar é a causa e quantos usuários são afetados.
+Para quem usa: no horário comercial, cada consulta esperou, em mediana, 177 ms a mais. Para um sistema que consulta uma vez por minuto, isso dá cerca de 33 minutos por mês. Mas o dado mais interessante é outro: da nuvem, fora do Brasil, a mediana foi 727 ms; no piloto, feito daqui, foi 210 ms. A localização do sistema parece pesar mais que o horário. O que não dá para afirmar é a causa e quantos usuários são afetados.
 
 ## Slide 14: Conclusões
 **Pedro** · cerca de 40 s
 
-Resumindo: sem diferença significativa (p = 0,286). A API respondeu com status 200 em 100,0% e 85,7% das requisições, e a latência é assimétrica, por isso mediana e p95. Comparamos com a expectativa que registramos antes da coleta, que está na tabela. As limitações são o desenho observacional, um único ponto de rede, um endpoint e a coleta curta. Obrigado.
+Resumindo: sem diferença significativa (p = 0,095). A API respondeu com status 200 em 100,0% e 85,7% das requisições, e a latência é assimétrica, por isso mediana e p95. Comparamos com a expectativa que registramos antes da coleta, que está na tabela. As limitações são o desenho observacional, um único ponto de rede, um endpoint e a coleta curta. Obrigado.
 
 ---
 
